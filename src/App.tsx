@@ -139,7 +139,7 @@ const router = createBrowserRouter(
             indexPageImg={zipsalePage}
             linkToWebsite="https://www.zipsale.co.uk/"
             companyDescription="As a Frontend Developer at a pioneering cross-listing software startup, specializing in empowering second-hand sellers, I held a pivotal role in conceptualizing and developing our crucial Minimum Viable Product (MVP). My instrumental contributions were integral in securing additional funding critical for propelling the project forward. Demonstrating steadfast dedication to quality and meeting deadlines, I successfully ensured the project's timely completion within the stipulated timeframe. Leading the charge in implementing a fully responsive and accessible web design, I prioritized user-friendliness, ensuring seamless access and usability for all individuals engaging with our platform."
-            nextProjectLink="/conexiom"
+            nextProjectLink="/keela"
           />
         </PageTransition>
       ),

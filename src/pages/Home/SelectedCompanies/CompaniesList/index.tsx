@@ -35,25 +35,25 @@ const companies = [
   {
     id: 2,
     projectName: 'Mrkter',
-    link: 'mrkter',
+    link: '/mrkter',
     imgSrc: mrkterImg,
   },
   {
     id: 3,
     projectName: 'Magnificode',
-    link: 'magnificode',
+    link: '/magnificode',
     imgSrc: magnificodeImg,
   },
   {
     id: 4,
     projectName: 'Upwork',
-    link: 'upwork',
+    link: '/upwork',
     imgSrc: upworkImg,
   },
   {
     id: 5,
     projectName: 'Zipsale',
-    link: 'zipsale',
+    link: '/zipsale',
     imgSrc: zipsaleImg,
   },
 ];

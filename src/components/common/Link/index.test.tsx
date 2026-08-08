@@ -74,6 +74,18 @@ describe('Link', () => {
     expect(link).toBeInTheDocument();
   });
 
+  it('should handle hover state for internal links', async () => {
+    const user = userEvent.setup();
+    render(<Link link="/about" title="About" sameOrigin />);
+    const link = screen.getByRole('link');
+
+    await user.hover(link);
+    expect(link).toBeInTheDocument();
+
+    await user.unhover(link);
+    expect(link).toBeInTheDocument();
+  });
+
   it('should render with different URLs', () => {
     const { rerender } = render(
       <Link link="https://first.com" title="First" />
