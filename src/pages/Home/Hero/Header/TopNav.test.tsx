@@ -1,6 +1,6 @@
 import { render, screen } from '../../../../test-utils';
 import { describe, it, expect, vi } from 'vitest';
-import TopNav from './TopNav';
+import TopNav, { joinBaseUrl } from './TopNav';
 import React from 'react';
 
 // Mock react-spring
@@ -42,6 +42,8 @@ vi.mock('./DownloadCV', () => ({
 }));
 
 describe('TopNav', () => {
+  const resumeFileName = 'Max_Senior_Frontend_Engineer_React_Resume';
+
   it('should render without crashing', () => {
     const { container } = render(<TopNav />);
     expect(container.firstChild).toBeInTheDocument();
@@ -82,7 +84,7 @@ describe('TopNav', () => {
     expect(pdfLink).toBeInTheDocument();
     expect(pdfLink).toHaveAttribute(
       'href',
-      '/Max_Senior_Frontend_Engineer_React_Resume.pdf'
+      joinBaseUrl(import.meta.env.BASE_URL, `${resumeFileName}.pdf`)
     );
   });
 
@@ -92,8 +94,25 @@ describe('TopNav', () => {
     expect(docxLink).toBeInTheDocument();
     expect(docxLink).toHaveAttribute(
       'href',
-      '/Max_Senior_Frontend_Engineer_React_Resume.docx'
+      joinBaseUrl(import.meta.env.BASE_URL, `${resumeFileName}.docx`)
     );
+  });
+
+  it('should keep CV assets beneath the configured base without duplicate slashes', () => {
+    expect(joinBaseUrl('/portfolio/', `${resumeFileName}.pdf`)).toBe(
+      `/portfolio/${resumeFileName}.pdf`
+    );
+    expect(joinBaseUrl('/', `/${resumeFileName}.docx`)).toBe(
+      `/${resumeFileName}.docx`
+    );
+  });
+
+  it('should not bypass a nested base with domain-root CV URLs', () => {
+    const pdfUrl = joinBaseUrl('/portfolio/', `${resumeFileName}.pdf`);
+    const docxUrl = joinBaseUrl('/portfolio/', `${resumeFileName}.docx`);
+
+    expect(pdfUrl).not.toBe(`/${resumeFileName}.pdf`);
+    expect(docxUrl).not.toBe(`/${resumeFileName}.docx`);
   });
 
   it('should have h2 element', () => {

@@ -63,6 +63,13 @@ const Title = styled.h2`
 `;
 
 const fullName = 'Max Galchenko';
+const resumeFileName = 'Max_Senior_Frontend_Engineer_React_Resume';
+
+export const joinBaseUrl = (baseUrl: string, assetPath: string) =>
+  `${baseUrl.replace(/\/+$/, '')}/${assetPath.replace(/^\/+/, '')}`;
+
+const pdfUrl = joinBaseUrl(import.meta.env.BASE_URL, `${resumeFileName}.pdf`);
+const docxUrl = joinBaseUrl(import.meta.env.BASE_URL, `${resumeFileName}.docx`);
 
 const TopNav = () => {
   const theme = useTheme();
@@ -93,14 +100,8 @@ const TopNav = () => {
 
       <CVContainer style={props}>
         <Title>Download CV:</Title>
-        <DownloadCV
-          format=".pdf"
-          href="/Max_Senior_Frontend_Engineer_React_Resume.pdf"
-        />
-        <DownloadCV
-          format=".docx"
-          href="/Max_Senior_Frontend_Engineer_React_Resume.docx"
-        />
+        <DownloadCV format=".pdf" href={pdfUrl} />
+        <DownloadCV format=".docx" href={docxUrl} />
       </CVContainer>
     </StyledNav>
   );
