@@ -92,7 +92,11 @@ const Link = ({ link, title, sameOrigin = false }: Props) => {
   return (
     <li>
       {sameOrigin ? (
-        <SameOriginLink to={link}>
+        <SameOriginLink
+          to={link}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
           <p>{title}</p>
           <ArrowRightContainer>
             <GoArrowUpRight size={10} />
